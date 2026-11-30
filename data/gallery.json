@@ -1,6 +1,14 @@
 {
-  "updated": "2026-11-28T11:11:12.253Z",
+  "updated": "2026-11-30T12:32:01.011Z",
   "items": [
+    {
+      "id": "mx38z7xoz5qh",
+      "type": "youtube",
+      "youtubeId": "SqUwm3RzRXg",
+      "title": "Cluster Edison",
+      "location": "Serpong",
+      "category": "proyek"
+    },
     {
       "id": "mx0b4soohjt9",
       "type": "youtube",
