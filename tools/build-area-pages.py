@@ -229,7 +229,7 @@ def build(c, index):
         <header class="section-head">
           <span class="eyebrow">Harga</span>
           <h2>Harga pasang wall charger di {name}</h2>
-          <p>Pilih paket sesuai kebutuhan Anda.</p>
+          <p>Perkiraan harga awal. Penawaran pasti untuk lokasi Anda di {name_e} kami berikan saat konsultasi.</p>
         </header>
         <div class="prices">
           <article class="price-card">
@@ -255,7 +255,7 @@ def build(c, index):
             {btn3}
           </article>
         </div>
-        <p class="price-foot">Harga akhir menyesuaikan kondisi lokasi, seperti jarak dari panel listrik. Konsultasi &amp; tanya estimasi <strong>gratis</strong> via WhatsApp.</p>
+        <p class="price-foot">Harga di atas adalah <strong>perkiraan awal</strong>. Harga akhir menyesuaikan lokasi di {name_e} dan kondisi pemasangan, seperti jarak dari panel listrik. Kirim foto lokasi via WhatsApp untuk mendapatkan <strong>penawaran gratis</strong>.</p>
       </div>
     </section>
 
