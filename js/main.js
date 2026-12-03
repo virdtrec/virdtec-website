@@ -194,6 +194,12 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       items = (data && data.items) || [];
+      // Homepage area cards: number of documented projects per city
+      document.querySelectorAll('[data-area-count]').forEach(function (el) {
+        var re = new RegExp(el.getAttribute('data-area-count'), 'i');
+        var n = items.filter(function (it) { return re.test(it.location || '') || re.test(it.title || ''); }).length;
+        el.textContent = n ? n + ' proyek terdokumentasi' : 'Siap melayani';
+      });
       // Area pages (e.g. /jasa-pasang-wallcharger-jakarta) show only projects from that area,
       // or every project when the area has none yet.
       var area = grid.getAttribute('data-area');
