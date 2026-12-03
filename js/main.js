@@ -208,12 +208,18 @@
       if (area) {
         var local = items.filter(function (it) { return cityOf(it) === area; });
         var note = document.getElementById('gallery-note');
-        if (local.length) {
-          items = local;
-          if (note) note.textContent = local.length + ' dokumentasi pemasangan oleh tim ViRdtec di ' + grid.getAttribute('data-area-name') + ' dan sekitarnya.';
-        } else if (note) {
-          note.textContent = 'Dokumentasi pemasangan oleh tim ViRdtec di Jabodetabek.';
+        var areaName = grid.getAttribute('data-area-name');
+        if (!local.length) {
+          // No projects documented in this city yet: say so instead of showing other cities' work
+          if (note) note.textContent = 'Dokumentasi proyek di ' + areaName + ' akan segera kami tampilkan di sini.';
+          grid.innerHTML = '<div class="gallery-empty area-empty"><p>Belum ada dokumentasi pemasangan di <strong>' + esc(areaName) +
+            '</strong> yang kami unggah. Kami tetap melayani pemasangan di ' + esc(areaName) + ' — tanyakan jadwal dan penawaran via WhatsApp.</p>' +
+            '<p><a class="btn btn-outline" href="/#galeri">Lihat proyek kami di kota lain</a></p></div>';
+          pager.hidden = true;
+          return;
         }
+        items = local;
+        if (note) note.textContent = local.length + ' dokumentasi pemasangan oleh tim ViRdtec di ' + areaName + '.';
       }
       render();
     })
