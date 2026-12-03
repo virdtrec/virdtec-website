@@ -195,17 +195,18 @@
     .then(function (data) {
       items = (data && data.items) || [];
       // Homepage area cards: number of documented projects per city
+      // (kota per proyek ditentukan oleh js/areas.js dari kolom Lokasi/Judul)
+      var cityOf = (window.VIRDTEC_AREAS && window.VIRDTEC_AREAS.cityOf) || function () { return ''; };
       document.querySelectorAll('[data-area-count]').forEach(function (el) {
-        var re = new RegExp(el.getAttribute('data-area-count'), 'i');
-        var n = items.filter(function (it) { return re.test(it.location || '') || re.test(it.title || ''); }).length;
+        var key = el.getAttribute('data-area-count');
+        var n = items.filter(function (it) { return cityOf(it) === key; }).length;
         el.textContent = n ? n + ' proyek terdokumentasi' : 'Siap melayani';
       });
       // Area pages (e.g. /jasa-pasang-wallcharger-jakarta) show only projects from that area,
       // or every project when the area has none yet.
       var area = grid.getAttribute('data-area');
       if (area) {
-        var re = new RegExp(area, 'i');
-        var local = items.filter(function (it) { return re.test(it.location || '') || re.test(it.title || ''); });
+        var local = items.filter(function (it) { return cityOf(it) === area; });
         var note = document.getElementById('gallery-note');
         if (local.length) {
           items = local;

@@ -22,31 +22,26 @@ CITIES = [
         'slug': 'jakarta', 'name': 'Jakarta', 'region': 'ID-JK',
         'areas': ['Jakarta Selatan', 'Jakarta Barat', 'Jakarta Timur', 'Jakarta Utara', 'Jakarta Pusat'],
         'short': 'Jaksel, Jakbar, Jaktim, Jakut, Jakpus',
-        'gallery': 'jakarta',
     },
     {
         'slug': 'tangerang', 'name': 'Tangerang', 'region': 'ID-BT',
         'areas': ['Kota Tangerang', 'Tangerang Selatan', 'Kabupaten Tangerang', 'BSD & Serpong'],
         'short': 'Kota Tangerang, Tangsel, BSD, Serpong',
-        'gallery': 'tangerang|serpong|bsd|pondok aren|karawaci',
     },
     {
         'slug': 'bekasi', 'name': 'Bekasi', 'region': 'ID-JB',
         'areas': ['Kota Bekasi', 'Kabupaten Bekasi'],
         'short': 'Kota & Kabupaten Bekasi',
-        'gallery': 'bekasi',
     },
     {
         'slug': 'depok', 'name': 'Depok', 'region': 'ID-JB',
         'areas': ['Kota Depok'],
         'short': 'seluruh Kota Depok',
-        'gallery': 'depok',
     },
     {
         'slug': 'bogor', 'name': 'Bogor', 'region': 'ID-JB',
         'areas': ['Kota Bogor', 'Kabupaten Bogor'],
         'short': 'Kota & Kabupaten Bogor',
-        'gallery': 'bogor',
     },
 ]
 
@@ -132,7 +127,7 @@ def build(c, index):
     i = index.index('<link rel="apple-touch-icon"')
     head_links = index[i:index.index('<link rel="stylesheet" href="css/style.css', i)]
     css_link = re.search(r'<link rel="stylesheet" href="css/style\.css\?v=[^"]+">', index).group(0)
-    main_js = re.search(r'<script src="js/main\.js\?v=[^"]+" defer></script>', index).group(0)
+    main_js = re.search(r'<script src="js/areas\.js\?v=[^"]+" defer></script>\s*<script src="js/main\.js\?v=[^"]+" defer></script>', index).group(0)
     header = between(index, '<header class="site-header">', '</header>')
     header = header.replace('href="#top" aria-label="ViRdtec – beranda"', 'href="/" aria-label="ViRdtec – beranda"')
     header = re.sub(r'<a href="#(top)">', '<a href="/">', header)
@@ -341,7 +336,7 @@ def build(c, index):
                        'Halo ViRdtec, saya di %s dan tertarik Paket Instalasi + Wall Charger 7 kW 1 fasa (mulai Rp5 jutaan). Mohon info lebih lanjut.' % name),
         btn3=price_btn('btn-outline', 'Konsultasi',
                        'Halo ViRdtec, saya di %s dan ingin konsultasi pengajuan pasang meter (kWh) PLN baru untuk EV charger.' % name),
-        gallery_re=e(c['gallery']), faq_html=faq_html, others=others, tail=tail,
+        gallery_re=c['slug'], faq_html=faq_html, others=others, tail=tail,
     )
 
 
