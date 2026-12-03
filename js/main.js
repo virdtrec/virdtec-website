@@ -192,7 +192,24 @@
 
   fetch('data/gallery.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) { items = (data && data.items) || []; render(); })
+    .then(function (data) {
+      items = (data && data.items) || [];
+      // Area pages (e.g. /jasa-pasang-wallcharger-jakarta) show only projects from that area,
+      // or every project when the area has none yet.
+      var area = grid.getAttribute('data-area');
+      if (area) {
+        var re = new RegExp(area, 'i');
+        var local = items.filter(function (it) { return re.test(it.location || '') || re.test(it.title || ''); });
+        var note = document.getElementById('gallery-note');
+        if (local.length) {
+          items = local;
+          if (note) note.textContent = local.length + ' dokumentasi pemasangan oleh tim ViRdtec di ' + grid.getAttribute('data-area-name') + ' dan sekitarnya.';
+        } else if (note) {
+          note.textContent = 'Dokumentasi pemasangan oleh tim ViRdtec di Jabodetabek.';
+        }
+      }
+      render();
+    })
     .catch(function () { grid.innerHTML = '<p class="gallery-empty">Galeri belum dapat dimuat. Lihat karya kami di <a href="https://www.instagram.com/virdtec" target="_blank" rel="noopener">Instagram</a>.</p>'; });
 
   // ---------- Lightbox ----------

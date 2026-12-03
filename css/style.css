@@ -300,6 +300,25 @@ p { margin: 0 0 1em; }
   .price-card.is-featured { transform: none; order: -1; }
 }
 
+/* Halaman area layanan (jasa-pasang-wallcharger-<kota>) */
+.hero-area { min-height: min(72vh, 620px); }
+.hero-area h1 { max-width: 18ch; }
+.crumbs { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .88rem; color: rgba(255,255,255,.75); margin-bottom: 1rem; }
+.crumbs a { color: #fff; text-decoration: none; font-weight: 600; }
+.crumbs a:hover { text-decoration: underline; }
+.area-intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.area-intro p { color: var(--muted); }
+.area-chips { list-style: none; padding: 0; margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.area-chips li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--bg-alt); font-weight: 600; font-size: .92rem; color: var(--ink); }
+.area-chips svg { width: 16px; height: 16px; color: var(--red); }
+.area-intro .checklist { margin: 0; padding: 28px; border-radius: var(--radius); background: var(--bg-alt); }
+.area-intro .checklist strong { color: var(--ink); }
+.area-intro .checklist span { color: var(--muted); }
+.other-areas { margin-top: 1.4rem; font-size: .95rem; }
+.other-areas a { color: #fff; font-weight: 600; }
+.footer-areas a { color: rgba(255,255,255,.85); }
+@media (max-width: 960px) { .area-intro { grid-template-columns: minmax(0, 1fr); } }
+
 /* WhatsApp floating button */
 .wa-float {
   position: fixed; right: 20px; bottom: 20px; z-index: 60;
