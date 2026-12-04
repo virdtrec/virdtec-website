@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-03T13:01:53.707Z",
+  "updated": "2026-12-04T11:31:26.245Z",
   "items": [
+    {
+      "id": "mx8wkmclpwyy",
+      "type": "youtube",
+      "youtubeId": "fdjrHRcrZ6Q",
+      "title": "Harapan Baru",
+      "location": "Bekasi Utara",
+      "category": "proyek"
+    },
     {
       "id": "mx7kd6qc6u71",
       "type": "youtube",
