@@ -196,22 +196,32 @@
   // From /api/gallery-views. New hits end in " #<id>"; older hits only carry the title,
   // so they are counted for an item only when no other item has the same title.
   var VIEWS = null;
+  function legacyKey(title, video) { return (title || 'Tanpa judul').trim().toLowerCase() + (video ? '|v' : '|f'); }
+  function isVid(it) { return it.type === 'video' || it.type === 'youtube'; }
+  // { n: views of this item, shared: older title-only views shared with `same` cards of the same title }
   function viewsOf(it) {
     if (!VIEWS || it._new) return null;
+    var key = legacyKey(it.title, isVid(it));
+    var legacy = VIEWS.byTitle[key] || 0;
+    var same = S.items.filter(function (x) { return !x._new && legacyKey(x.title, isVid(x)) === key; }).length;
     var n = VIEWS.byId[it.id] || 0;
-    var t = (it.title || 'Tanpa judul').trim().toLowerCase();
-    if (VIEWS.byTitle[t] && S.items.filter(function (x) { return (x.title || 'Tanpa judul').trim().toLowerCase() === t; }).length === 1) n += VIEWS.byTitle[t];
-    return n;
+    if (same <= 1) return { n: n + legacy, shared: 0, same: 1 };
+    return { n: n, shared: legacy, same: same };
   }
   function paintViews() {
     if (!VIEWS) return;
     document.querySelectorAll('#items .item').forEach(function (node) {
       var el = node.querySelector('.item-views');
-      var n = node._item ? viewsOf(node._item) : null;
-      if (!el || n === null) return;
+      var v = node._item ? viewsOf(node._item) : null;
+      if (!el || !v) return;
+      var parts = [];
+      if (v.n) parts.push(v.n.toLocaleString('id-ID') + '× dilihat');
+      if (v.shared) parts.push((v.n ? '+ ' : '') + v.shared.toLocaleString('id-ID') + '× gabungan');
       el.hidden = false;
-      el.textContent = n ? '👁 ' + n.toLocaleString('id-ID') + '× dilihat' : '👁 Belum dilihat';
-      el.title = 'Berapa kali dibuka pengunjung di website (sejak statistik galeri aktif)';
+      el.textContent = '👁 ' + (parts.length ? parts.join(' ') : 'Belum dilihat');
+      el.title = v.shared
+        ? 'Sebagian kunjungan lama hanya mencatat judul. ' + v.shared + '× dibuka dari salah satu dari ' + v.same + ' kartu berjudul "' + (node._item.title || '') + '". Beri judul berbeda agar angka per kartu terpisah.'
+        : 'Berapa kali dibuka pengunjung di website';
     });
   }
   function loadViews() {
@@ -226,8 +236,9 @@
           var label = String(v.p || '').replace(/^\/galeri → /, '');
           var m = label.match(/ #([\w-]+)$/);
           if (m) { byId[m[1]] = (byId[m[1]] || 0) + Number(v.n || 0); return; }
-          var t = label.replace(/ · Video$/, '').trim().toLowerCase();
-          byTitle[t] = (byTitle[t] || 0) + Number(v.n || 0);
+          var vid = / · Video$/.test(label);
+          var k = legacyKey(label.replace(/ · Video$/, ''), vid);
+          byTitle[k] = (byTitle[k] || 0) + Number(v.n || 0);
         });
         VIEWS = { byId: byId, byTitle: byTitle };
         paintViews();
