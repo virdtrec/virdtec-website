@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-04T11:31:37.646Z",
+  "updated": "2026-12-05T10:09:18.721Z",
   "items": [
+    {
+      "id": "mxa92sfimswn",
+      "type": "youtube",
+      "youtubeId": "PzeC1WkjUTc",
+      "title": "Pancoran Mas",
+      "location": "Depok",
+      "category": "proyek"
+    },
     {
       "id": "mx8wkmclpwyy",
       "type": "youtube",
