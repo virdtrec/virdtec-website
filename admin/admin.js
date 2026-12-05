@@ -166,6 +166,8 @@
       var label = it.type === 'youtube' ? ['YouTube', 'badge-yt'] : it.type === 'video' ? ['Video', ''] : ['Foto', ''];
       badges.insertAdjacentHTML('beforeend', '<span class="badge ' + label[1] + '">' + label[0] + '</span>');
       if (it._new) badges.insertAdjacentHTML('beforeend', '<span class="badge badge-new">Baru</span>');
+      media.insertAdjacentHTML('beforeend', '<span class="item-views" hidden></span>');
+      node._item = it;
 
       var title = node.querySelector('.f-title');
       var loc = node.querySelector('.f-location');
@@ -186,7 +188,51 @@
       node.querySelector('.a-del').addEventListener('click', function () { remove(i); });
       box.appendChild(node);
     });
+    paintViews();
     updateSavebar();
+  }
+
+  // ---------------------------------------------------------------- views per item
+  // From /api/gallery-views. New hits end in " #<id>"; older hits only carry the title,
+  // so they are counted for an item only when no other item has the same title.
+  var VIEWS = null;
+  function viewsOf(it) {
+    if (!VIEWS || it._new) return null;
+    var n = VIEWS.byId[it.id] || 0;
+    var t = (it.title || 'Tanpa judul').trim().toLowerCase();
+    if (VIEWS.byTitle[t] && S.items.filter(function (x) { return (x.title || 'Tanpa judul').trim().toLowerCase() === t; }).length === 1) n += VIEWS.byTitle[t];
+    return n;
+  }
+  function paintViews() {
+    if (!VIEWS) return;
+    document.querySelectorAll('#items .item').forEach(function (node) {
+      var el = node.querySelector('.item-views');
+      var n = node._item ? viewsOf(node._item) : null;
+      if (!el || n === null) return;
+      el.hidden = false;
+      el.textContent = n ? '👁 ' + n.toLocaleString('id-ID') + '× dilihat' : '👁 Belum dilihat';
+      el.title = 'Berapa kali dibuka pengunjung di website (sejak statistik galeri aktif)';
+    });
+  }
+  function loadViews() {
+    var t = S.token;
+    if (!t) return;
+    fetch('../api/gallery-views', { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' })
+      .then(function (r) { return r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.views) return;
+        var byId = {}, byTitle = {};
+        d.views.forEach(function (v) {
+          var label = String(v.p || '').replace(/^\/galeri → /, '');
+          var m = label.match(/ #([\w-]+)$/);
+          if (m) { byId[m[1]] = (byId[m[1]] || 0) + Number(v.n || 0); return; }
+          var t = label.replace(/ · Video$/, '').trim().toLowerCase();
+          byTitle[t] = (byTitle[t] || 0) + Number(v.n || 0);
+        });
+        VIEWS = { byId: byId, byTitle: byTitle };
+        paintViews();
+      })
+      .catch(function () { /* statistik belum aktif / offline: tampilkan galeri tanpa angka */ });
   }
 
   function move(i, d) {
@@ -462,6 +508,7 @@
     return loadGallery().then(function () {
       $('view-login').hidden = true;
       $('view-app').hidden = false;
+      loadViews();
     });
   }
   function storedToken() {

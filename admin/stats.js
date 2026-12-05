@@ -252,7 +252,7 @@
     }), 'kali');
     renderList('st-wa', top.waSources, 'klik');
     renderList('st-gallery', (top.galleryViews || []).map(function (r) {
-      return { k: String(r.k || '').replace(/^\/galeri → /, ''), n: r.n };
+      return { k: String(r.k || '').replace(/^\/galeri → /, '').replace(/ #[\w-]+$/, ''), n: r.n };
     }), 'kali dibuka');
     renderList('st-links', (top.linkClicks || []).map(function (r) {
       return { k: String(r.k || '').replace(/^\/link → /, ''), n: r.n };
@@ -408,7 +408,7 @@
   function eventLabel(r) {
     if (r.type === 'wa') return /^\/wa-/.test(String(r.path || '')) ? 'Klik WhatsApp (link di profil ' + (r.source || '') + ')' : 'Klik WhatsApp';
     if (r.type === 'link') return 'Klik link bio: ' + (afterArrow(r.path) || '-');
-    if (r.type === 'gallery') return 'Buka galeri: ' + (afterArrow(r.path) || '-');
+    if (r.type === 'gallery') return 'Buka galeri: ' + (afterArrow(r.path).replace(/ #[\w-]+$/, '') || '-');
     return 'Melihat ' + pageName(r.path);
   }
   function fmtTime(ts, withDay) {

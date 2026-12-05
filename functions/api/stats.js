@@ -16,7 +16,7 @@ const DEFAULT_ADMINS = 'virdtrec';
 const KEEP_DAYS = 400;
 const authCache = new Map(); // token-hash -> expiry (ms), agar tidak cek GitHub setiap kali
 
-function json(data, status = 200) {
+export function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
@@ -28,7 +28,7 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function isAdmin(request, env) {
+export async function isAdmin(request, env) {
   const m = (request.headers.get('authorization') || '').match(/^Bearer\s+(\S+)$/i);
   if (!m) return false;
   const key = await sha256(m[1]);
