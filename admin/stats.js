@@ -125,8 +125,10 @@
         if (r.status === 'missing' || (r.data && r.data.error === 'no_db')) return setState('setup');
         if (r.status === 401) return setState('error', 'Akses ditolak. Statistik hanya bisa dibuka dengan token milik akun GitHub admin.');
         if (r.status !== 200) return setState('error', 'Gagal memuat statistik (' + r.status + '). Coba lagi beberapa saat lagi.');
-        render(r.data);
-        setState('ok');
+        return loadGalleryNames().then(function () {
+          render(r.data);
+          setState('ok');
+        });
       })
       .catch(function () { setState('error', 'Koneksi gagal. Periksa internet Anda lalu coba lagi.'); });
   }
@@ -251,13 +253,46 @@
       return { k: r.k === '/' || r.k === '/index.html' ? 'Beranda (/)' : r.k, n: r.n };
     }), 'kali');
     renderList('st-wa', top.waSources, 'klik');
-    renderList('st-gallery', (top.galleryViews || []).map(function (r) {
-      return { k: String(r.k || '').replace(/^\/galeri → /, '').replace(/ #[\w-]+$/, ''), n: r.n };
-    }), 'kali dibuka');
+    renderList('st-gallery', mergeRows((top.galleryViews || []).map(function (r) {
+      return { k: galleryLabel(String(r.k || '').replace(/^\/galeri → /, '')), n: r.n };
+    })), 'kali dibuka');
     renderList('st-links', (top.linkClicks || []).map(function (r) {
       return { k: String(r.k || '').replace(/^\/link → /, ''), n: r.n };
     }), 'klik');
     renderRecent(data.recent || [], hourly);
+  }
+
+  // ---------------------------------------------------------------- gallery names
+  // Hits carry "Judul · Video #<id>". Show the item's current title, numbered (#2) when several
+  // gallery items share it — the same numbers as the badges in the Galeri tab.
+  var GAL = {};
+  function loadGalleryNames() {
+    return fetch('../data/gallery.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var items = (d && d.items) || [], total = {}, seen = {};
+        items.forEach(function (it) { var t = (it.title || '').trim().toLowerCase(); if (t) total[t] = (total[t] || 0) + 1; });
+        items.forEach(function (it) {
+          var t = (it.title || '').trim().toLowerCase();
+          var no = t && total[t] > 1 ? ' #' + (seen[t] = (seen[t] || 0) + 1) : '';
+          var video = it.type === 'video' || it.type === 'youtube';
+          GAL[it.id] = (it.title || 'Tanpa judul') + no + (video ? ' · Video' : '');
+        });
+      })
+      .catch(function () { /* tanpa nama: tampilkan judul yang tercatat */ });
+  }
+  function galleryLabel(label) {
+    var m = String(label || '').match(/^(.*) #([\w-]+)$/);
+    if (!m) return String(label || '');
+    return GAL[m[2]] || m[1];
+  }
+  function mergeRows(rows) {
+    var map = {}, out = [];
+    rows.forEach(function (r) {
+      if (map[r.k]) map[r.k].n = num(map[r.k].n) + num(r.n);
+      else { map[r.k] = { k: r.k, n: num(r.n) }; out.push(map[r.k]); }
+    });
+    return out.sort(function (a, b) { return b.n - a.n; });
   }
 
   function niceMax(v) {
@@ -408,7 +443,7 @@
   function eventLabel(r) {
     if (r.type === 'wa') return /^\/wa-/.test(String(r.path || '')) ? 'Klik WhatsApp (link di profil ' + (r.source || '') + ')' : 'Klik WhatsApp';
     if (r.type === 'link') return 'Klik link bio: ' + (afterArrow(r.path) || '-');
-    if (r.type === 'gallery') return 'Buka galeri: ' + (afterArrow(r.path).replace(/ #[\w-]+$/, '') || '-');
+    if (r.type === 'gallery') return 'Buka galeri: ' + (galleryLabel(afterArrow(r.path)) || '-');
     return 'Melihat ' + pageName(r.path);
   }
   function fmtTime(ts, withDay) {

@@ -98,6 +98,7 @@ input:focus, select:focus { outline: none; border-color: var(--ink); box-shadow:
 .badge { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: rgba(0,0,0,.7); color: #fff; }
 .badge-new { background: var(--ok); }
 .badge-yt { background: #ff0033; }
+.badge-no { background: #fff; color: var(--ink); }
 .item-views { position: absolute; right: 8px; bottom: 8px; z-index: 1; font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: rgba(0,0,0,.72); color: #fff; }
 .item-body { padding: 14px; display: grid; gap: 10px; }
 .item-actions { display: flex; gap: 8px; margin-top: 4px; }
