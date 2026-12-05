@@ -239,7 +239,8 @@
     if (!key || galleryViewed[key]) return;
     galleryViewed[key] = true;
     var label = (it.title || 'Tanpa judul') + (isVideo(it) ? ' · Video' : '');
-    track('gallery', '/galeri → ' + label.slice(0, 90));
+    // " #id" lets the admin gallery show views per item even when titles repeat
+    track('gallery', '/galeri → ' + label.slice(0, 80) + (it.id ? ' #' + String(it.id).slice(0, 40) : ''));
   }
 
   function show(pos) {
