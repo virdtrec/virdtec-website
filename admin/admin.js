@@ -157,6 +157,9 @@
       return;
     }
     var tpl = $('tpl-item');
+    // Cards that share a title get #1, #2, … (gallery order) so they can be told apart here and in Statistik
+    var seen = {}, total = {};
+    S.items.forEach(function (it) { var t = (it.title || '').trim().toLowerCase(); if (t) total[t] = (total[t] || 0) + 1; });
     S.items.forEach(function (it, i) {
       var node = tpl.content.firstElementChild.cloneNode(true);
       node.classList.toggle('is-new', !!it._new);
@@ -166,6 +169,11 @@
       var label = it.type === 'youtube' ? ['YouTube', 'badge-yt'] : it.type === 'video' ? ['Video', ''] : ['Foto', ''];
       badges.insertAdjacentHTML('beforeend', '<span class="badge ' + label[1] + '">' + label[0] + '</span>');
       if (it._new) badges.insertAdjacentHTML('beforeend', '<span class="badge badge-new">Baru</span>');
+      var tk = (it.title || '').trim().toLowerCase();
+      if (tk && total[tk] > 1) {
+        seen[tk] = (seen[tk] || 0) + 1;
+        badges.insertAdjacentHTML('beforeend', '<span class="badge badge-no" title="Ada ' + total[tk] + ' kartu dengan judul ini">#' + seen[tk] + ' dari ' + total[tk] + '</span>');
+      }
       media.insertAdjacentHTML('beforeend', '<span class="item-views" hidden></span>');
       node._item = it;
 
