@@ -32,6 +32,8 @@ body {
 img, video, iframe { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.02em; }
+/* Even line lengths in headings and short centred texts: no single word left alone on the last line */
+h1, h2, h3, .section-head p, .site-footer p, .price-foot, .cta p, .lead { text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); font-weight: 800; }
 h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; }
 h3 { font-size: 1.2rem; font-weight: 700; }
@@ -175,7 +177,8 @@ p { margin: 0 0 1em; }
   position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px;
   background: linear-gradient(transparent, rgba(0,0,0,.78)); color: #fff; line-height: 1.35;
 }
-.g-item figcaption strong { display: block; font-size: .98rem; }
+.g-item figcaption strong, .g-item figcaption span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-item figcaption strong { font-size: .98rem; }
 .g-item figcaption span { font-size: .85rem; opacity: .85; }
 .g-play {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
