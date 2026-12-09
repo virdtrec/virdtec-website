@@ -61,6 +61,8 @@
     .link .go { margin-left: auto; opacity: .45; font-size: 1.3rem; }
     footer { margin-top: 32px; font-size: .78rem; color: rgba(255,255,255,.5); line-height: 1.6; }
     footer a { color: inherit; }
+    .nowrap { white-space: nowrap; }
+    .sub, h1, footer { text-wrap: balance; }
     @media (prefers-reduced-motion: reduce) { .link { transition: none; } }
   </style>
 </head>
@@ -104,7 +106,8 @@
     </nav>
 
     <footer>
-      © <span id="year">2026</span> CV. ViRdtec Indonesia · <a href="privasi.html">Kebijakan privasi</a>
+      <span class="nowrap">© <span id="year">2026</span> CV. ViRdtec Indonesia</span><br>
+      <a class="nowrap" href="privasi.html">Kebijakan privasi</a>
     </footer>
   </main>
 
@@ -184,7 +187,8 @@
       if (data.title) document.getElementById('lk-title').textContent = data.title;
       if (data.subtitle != null) {
         var sub = document.getElementById('lk-sub');
-        sub.innerHTML = String(data.subtitle).split('\n').map(esc).join('<br>');
+        // "&nbsp;·" keeps a separator dot from starting a new line on narrow phones
+        sub.innerHTML = String(data.subtitle).split('\n').map(function (l) { return esc(l).replace(/ · /g, '&nbsp;· '); }).join('<br>');
       }
     }
     fetch('data/links.json', { cache: 'no-cache' })

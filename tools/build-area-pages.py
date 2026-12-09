@@ -142,7 +142,7 @@ def build(c, index):
                 '              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#i-wa"/></svg>%s\n'
                 '            </a>') % (cls, e(wa(msg)), text)
 
-    others = ' · '.join('<a href="%s">%s</a>' % (page_url(o), o['name']) for o in CITIES if o is not c)
+    others = '&nbsp;· '.join('<a href="%s">%s</a>' % (page_url(o), o['name']) for o in CITIES if o is not c)
     area_chips = ''.join('<li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg>%s</li>' % e(a) for a in areas)
     faq_html = '\n'.join(
         '          <details class="faq-item"%s>\n            <summary>%s</summary>\n            <p>%s</p>\n          </details>'
