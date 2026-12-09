@@ -99,6 +99,32 @@
   }
 
   // ---------------------------------------------------------------- state
+  // Titles must be unique so visitors and Statistik can tell items apart. On save, repeated titles
+  // get a number: the lowest card in the gallery (the oldest) keeps the plain title, the ones above it
+  // become "Judul 2", "Judul 3", … (skipping numbers that are already taken).
+  var renamed_example = '';
+  function dedupeTitles() {
+    var count = {}, used = {}, kept = {}, changed = 0;
+    S.items.forEach(function (it) {
+      var k = (it.title || '').trim().toLowerCase();
+      if (k) { count[k] = (count[k] || 0) + 1; used[k] = true; }
+    });
+    for (var i = S.items.length - 1; i >= 0; i--) {
+      var it = S.items[i], t = (it.title || '').trim(), k = t.toLowerCase();
+      if (!k || count[k] < 2) continue;
+      if (!kept[k]) { kept[k] = true; continue; }
+      // "Pondok Aren 2" repeated becomes "Pondok Aren 3", not "Pondok Aren 2 2"
+      // (only when "Pondok Aren" itself exists; a real number such as "Tipe 36" is kept: "Tipe 36 2")
+      var m = t.match(/^(.*\S)\s+(\d+)$/), base = m && used[m[1].toLowerCase()] ? m[1] : t, n = 2;
+      while (used[(base + ' ' + n).toLowerCase()]) n++;
+      it.title = base + ' ' + n;
+      used[it.title.toLowerCase()] = true;
+      renamed_example = it.title;
+      changed++;
+    }
+    return changed;
+  }
+
   function serialize() {
     return S.items.map(function (it) {
       var o = { id: it.id, type: it.type };
@@ -425,6 +451,8 @@
     if (!isDirty()) return;
     var missing = S.items.filter(function (i) { return !i.title; }).length;
     if (missing && !confirm(missing + ' item belum punya judul. Tetap simpan?')) return;
+    var renamed = dedupeTitles();
+    if (renamed) render();
 
     var uploads = [];
     S.items.forEach(function (it) { (it._uploads || []).forEach(function (u) { uploads.push(u); }); });
@@ -507,7 +535,8 @@
         S.original = JSON.stringify(serialize());
         render();
         busy(false);
-        toast('Tersimpan! Website akan ter-update otomatis dalam ±1–3 menit.', 'ok', 7000);
+        toast('Tersimpan! Website akan ter-update otomatis dalam ±1–3 menit.' +
+          (renamed ? ' ' + renamed + ' judul yang sama diberi nomor (mis. "' + renamed_example + '").' : ''), 'ok', 9000);
       })
       .catch(function (e) {
         busy(false);
