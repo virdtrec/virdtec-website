@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-24T11:40:10.387Z",
+  "updated": "2026-12-24T14:32:34.153Z",
   "items": [
+    {
+      "id": "my1ntqy9xfaw",
+      "type": "youtube",
+      "youtubeId": "6mJbac8AFUk",
+      "title": "The Springs Serpong",
+      "location": "Tangerang",
+      "category": "proyek"
+    },
     {
       "id": "my1hoty8e2d7",
       "type": "youtube",
