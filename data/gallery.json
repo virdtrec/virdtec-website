@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-29T11:30:35.246Z",
+  "updated": "2026-12-29T12:31:22.000Z",
   "items": [
+    {
+      "id": "my8opp2v33qu",
+      "type": "youtube",
+      "youtubeId": "Bcd56iDchPM",
+      "title": "Vila Dago",
+      "location": "Tangerang Selatan",
+      "category": "proyek"
+    },
     {
       "id": "my8mjwyrdq4y",
       "type": "youtube",
