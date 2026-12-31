@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-31T07:53:52.273Z",
+  "updated": "2026-12-31T10:40:43.920Z",
   "items": [
+    {
+      "id": "mybfn21i1ekq",
+      "type": "youtube",
+      "youtubeId": "SEBHwtB2xj8",
+      "title": "Pondok Melati",
+      "location": "Bekasi",
+      "category": "proyek"
+    },
     {
       "id": "myb9ob0jy6xx",
       "type": "youtube",
