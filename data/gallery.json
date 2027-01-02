@@ -1,6 +1,14 @@
 {
-  "updated": "2027-01-02T09:30:30.441Z",
+  "updated": "2027-01-02T09:32:04.354Z",
   "items": [
+    {
+      "id": "mye82yacrzr8",
+      "type": "youtube",
+      "youtubeId": "8mhyUQMXACw",
+      "title": "Kota Wisata Cibubur",
+      "location": "Bogor",
+      "category": "proyek"
+    },
     {
       "id": "mye80cabx0xo",
       "type": "youtube",
