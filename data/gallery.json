@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-31T10:40:43.920Z",
+  "updated": "2027-01-02T09:30:30.441Z",
   "items": [
+    {
+      "id": "mye80cabx0xo",
+      "type": "youtube",
+      "youtubeId": "yNKFZ_5mjks",
+      "title": "Jatimelati",
+      "location": "Bekasi",
+      "category": "proyek"
+    },
     {
       "id": "mybfn21i1ekq",
       "type": "youtube",
